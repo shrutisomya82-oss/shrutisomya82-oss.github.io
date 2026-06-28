@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somya Shruti — Robotics & AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-mid: #AFA9EC;
+    --purple-dark: #3C3489;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --text: #1a1a2e;
+    --text-muted: #6b6b80;
+    --border: #e8e6f5;
+    --bg: #f9f8ff;
+    --card: #ffffff;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,248,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 60px;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--purple); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 14px; color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--purple); }
+  .nav-cta { background: var(--purple); color: #fff; padding: 8px 20px; border-radius: 99px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--purple-dark); }
+
+  /* SECTIONS */
+  section { max-width: 860px; margin: 0 auto; padding: 5rem 2rem; }
+
+  /* HERO */
+  .hero { padding-top: 6rem; padding-bottom: 5rem; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--purple-light); color: var(--purple-dark); border: 1px solid var(--purple-mid); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 5px 14px; margin-bottom: 1.5rem; letter-spacing: 0.5px; }
+  .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 6vw, 60px); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+  .hero h1 em { font-style: normal; color: var(--purple); }
+  .hero-sub { font-size: 17px; color: var(--text-muted); max-width: 520px; margin-bottom: 2rem; line-height: 1.7; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 99px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-primary:hover { background: var(--purple-dark); transform: translateY(-1px); }
+  .btn-ghost { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--purple-mid); color: var(--purple); }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--purple); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* SECTION HEADER */
+  .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; }
+  .sec-tag { background: var(--purple-light); color: var(--purple-dark); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 99px; letter-spacing: 1px; text-transform: uppercase; }
+  .sec-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; gap: 1.25rem; }
+  .project-card { background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+  .project-card:hover { border-color: var(--purple-mid); transform: translateY(-2px); }
+  .project-card.featured { border-color: var(--purple-mid); }
+  .project-card.featured::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--teal)); }
+  .featured-badge { display: inline-block; background: var(--purple-light); color: var(--purple-dark); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 1rem; letter-spacing: 0.5px; text-transform: uppercase; }
+  .project-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .project-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+  .tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+  .tag-purple { background: var(--purple-light); color: var(--purple-dark); }
+  .tag-teal { background: var(--teal-light); color: #085041; }
+  .tag-coral { background: var(--coral-light); color: #712B13; }
+  .project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--purple); text-decoration: none; }
+  .project-link:hover { color: var(--purple-dark); }
+  .project-link svg { width: 14px; height: 14px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .skill-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 0.75rem; }
+  .skill-name { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .skill-list { list-style: none; }
+  .skill-list li { font-size: 12px; color: var(--text-muted); padding: 3px 0; border-bottom: 1px dashed var(--border); }
+  .skill-list li:last-child { border: none; }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; padding-left: 1.5rem; }
+  .exp-timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1.5px; background: var(--border); }
+  .exp-item { position: relative; margin-bottom: 2rem; }
+  .exp-item::before { content: ""; position: absolute; left: -1.5rem; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--purple); border: 2px solid var(--bg); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .exp-title { font-size: 15px; font-weight: 700; }
+  .exp-date { font-size: 12px; color: var(--text-muted); background: var(--purple-light); padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .exp-company { font-size: 13px; color: var(--purple); font-weight: 600; margin-bottom: 6px; }
+  .exp-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+  .cert-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--purple-light); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .cert-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .cert-issuer { font-size: 12px; color: var(--text-muted); }
+
+  /* LEARNING */
+  .learning-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .learning-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; border-left: 3px solid var(--purple); }
+  .learning-card.green { border-left-color: var(--teal); }
+  .learning-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .learning-by { font-size: 12px; color: var(--text-muted); }
+  .in-progress { display: inline-block; margin-top: 8px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--teal-light); color: #085041; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  /* CONTACT */
+  .contact-box { background: var(--purple); border-radius: 20px; padding: 3rem; color: #fff; text-align: center; }
+  .contact-box h2 { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; margin-bottom: 0.75rem; }
+  .contact-box p { font-size: 15px; opacity: 0.85; margin-bottom: 2rem; }
+  .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 99px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .contact-btn-white { background: #fff; color: var(--purple); }
+  .contact-btn-white:hover { background: var(--purple-light); }
+  .contact-btn-outline { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
+  .contact-btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+  /* ICONS (inline SVG) */
+  .icon { display: inline-block; vertical-align: middle; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.25rem; }
+    .hero { padding-top: 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-box { padding: 2rem 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SS</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:shrutisomya82@gmail.com">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow"><span></span> Open to internships & collaborations</div>
+  <h1>Somya<br><em>Shruti</em></h1>
+  <p class="hero-sub">Robotics & AI undergraduate building intelligent systems, designing user-centric products, and leading people. Based in Indore, India.</p>
+  <div class="hero-links">
+    <a class="btn btn-primary" href="https://github.com/shrutisomya82-oss" target="_blank">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+      GitHub
+    </a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/somya-shruti-21170933b" target="_blank">LinkedIn</a>
+    <a class="btn btn-ghost" href="mailto:shrutisomya82@gmail.com">Email me</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">2+</span><span class="stat-label">Years affiliate marketing</span></div>
+    <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Workshops attended</span></div>
+    <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Certifications</span></div>
+    <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Live projects</span></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header">
+    <span class="sec-tag">Projects</span>
+    <h2 class="sec-title">Things I've built</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="featured-badge">✦ Featured project</div>
+      <div class="project-name">AI-Powered Resume Analyzer</div>
+      <p class="project-desc">An intelligent tool that analyzes resumes against job descriptions using NLP — extracts skills, scores relevance, and provides section-wise improvement suggestions to help candidates optimize their profiles.</p>
+      <div class="tags">
+        <span class="tag tag-purple">Python</span>
+        <span class="tag tag-purple">NLP</span>
+        <span class="tag tag-purple">spaCy / NLTK</span>
+        <span class="tag tag-purple">PDF Parsing</span>
+      </div>
+      <a class="project-link" href="https://github.com/shrutisomya82-oss/resume-analyzer" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        View on GitHub →
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-name">The Calm Corners</div>
+      <p class="project-desc">A web-based platform helping students find peaceful, accessible study environments nearby — with detailed room info, smooth animations, and microinteractions to enhance focus and productivity.</p>
+      <div class="tags">
+        <span class="tag tag-teal">Frontend Dev</span>
+        <span class="tag tag-teal">Backend Dev</span>
+        <span class="tag tag-teal">UI/UX</span>
+        <span class="tag tag-teal">Microinteractions</span>
+      </div>
+      <span style="font-size:12px; color:var(--text-muted); font-style:italic;">🔒 Private project — coming to GitHub soon</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-tag">Skills</span>
+    <h2 class="sec-title">What I work with</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#EEEDFE;">🐍</div>
+      <div class="skill-name">Languages</div>
+      <ul class="skill-list">
+        <li>Python</li><li>C / C++</li><li>SQL</li><li>HTML</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E1F5EE;">🧠</div>
+      <div class="skill-name">AI / ML</div>
+      <ul class="skill-list">
+        <li>Natural Language Processing</li><li>Machine Learning</li><li>Generative AI</li><li>IoT Systems</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FAECE7;">🤖</div>
+      <div class="skill-name">Robotics</div>
+      <ul class="skill-list">
+        <li>Arduino</li><li>MATLAB</li><li>AutoCAD</li><li>Sensors & Actuators</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#EEEDFE;">🎨</div>
+      <div class="skill-name">Design</div>
+      <ul class="skill-list">
+        <li>Canva</li><li>Photoshop</li><li>Illustrator</li><li>UI/UX</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#E1F5EE;">🤝</div>
+      <div class="skill-name">Soft Skills</div>
+      <ul class="skill-list">
+        <li>Public Speaking</li><li>Event Management</li><li>Team Leadership</li><li>Communication</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon" style="background:#FAECE7;">🛠</div>
+      <div class="skill-name">Tools</div>
+      <ul class="skill-list">
+        <li>GitHub</li><li>VS Code</li><li>Google Colab</li><li>Figma</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-header">
+    <span class="sec-tag">Experience</span>
+    <h2 class="sec-title">Where I've contributed</h2>
+  </div>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Sports Secretary</div>
+        <span class="exp-date">2024 – Present</span>
+      </div>
+      <div class="exp-company">IIST Indore</div>
+      <p class="exp-desc">Leading sports activities, event organization, and student engagement across the institute. Managing scheduling, coordination, and on-ground execution of all sports events.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Affiliate Marketing</div>
+        <span class="exp-date">2023 – Present</span>
+      </div>
+      <div class="exp-company">Self-Employed · Remote</div>
+      <p class="exp-desc">Promoting products and services through digital channels, managing affiliate partnerships, tracking performance metrics, and optimizing campaigns to drive conversions and generate passive income.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Event Management & Coordination</div>
+        <span class="exp-date">2023 – Present</span>
+      </div>
+      <div class="exp-company">IIST Indore</div>
+      <p class="exp-desc">Organized college events, workshops and student activities — handling crowd management, technical setups, stage design, marketing, and on-ground execution under high-pressure conditions.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Academic Tutor — English & Mathematics</div>
+        <span class="exp-date">2022 – Present</span>
+      </div>
+      <div class="exp-company">Independent</div>
+      <p class="exp-desc">Tutored 10+ students up to Class 10 in English & Mathematics. Taught English communication concepts to college-level students, building strong mentoring and patience skills.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-header">
+    <span class="sec-tag">Certifications</span>
+    <h2 class="sec-title">Learning never stops</h2>
+  </div>
+
+  <div class="learning-cards" style="margin-bottom:1.5rem;">
+    <div class="learning-card">
+      <div class="learning-name">CS50 — Introduction to Computer Science</div>
+      <div class="learning-by">Harvard University</div>
+      <span class="in-progress">In progress</span>
+    </div>
+    <div class="learning-card green">
+      <div class="learning-name">Generative AI Learning Path</div>
+      <div class="learning-by">Google</div>
+      <span class="in-progress">In progress</span>
+    </div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Business Analysis & Process Management</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📡</div>
+      <div>
+        <div class="cert-name">IoT Platforms Overview</div>
+        <div class="cert-issuer">Infosys Springboard</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-name">Introduction to Artificial Intelligence</div>
+        <div class="cert-issuer">Simplilearn</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚗️</div>
+      <div>
+        <div class="cert-name">Virtual Labs Workshop</div>
+        <div class="cert-issuer">IIT Delhi</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-name">MATLAB Workshop</div>
+        <div class="cert-issuer">Technical Skill Development</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💡</div>
+      <div>
+        <div class="cert-name">E-Cell Workshops</div>
+        <div class="cert-issuer">Entrepreneurship & Innovation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <h2>Let's work together</h2>
+    <p>Open to internships, collaborations, competitions, and freelance projects.</p>
+    <div class="contact-links">
+      <a class="contact-btn contact-btn-white" href="mailto:shrutisomya82@gmail.com">✉ shrutisomya82@gmail.com</a>
+      <a class="contact-btn contact-btn-outline" href="https://linkedin.com/in/somya-shruti-21170933b" target="_blank">LinkedIn</a>
+      <a class="contact-btn contact-btn-outline" href="https://github.com/shrutisomya82-oss" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with care by Somya Shruti &nbsp;·&nbsp; Indore, India &nbsp;·&nbsp; 2025
+</footer>
+
+</body>
+</html>
